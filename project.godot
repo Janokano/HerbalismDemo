@@ -23,6 +23,17 @@ Global="*uid://d2kjivb7n30ve"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://Scenes/": "blue",
+"res://Scripts/": "red"
+}
+
 [gui]
 
 common/auto_focus_strategy=1
