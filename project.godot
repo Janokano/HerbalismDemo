@@ -17,7 +17,7 @@ config/icon="res://Assets/icon.svg"
 
 [autoload]
 
-Global="*uid://d2kjivb7n30ve"
+global="*uid://d2kjivb7n30ve"
 
 [display]
 
@@ -31,6 +31,8 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 [file_customization]
 
 folder_colors={
+"res://Assets/": "green",
+"res://Resources/": "gray",
 "res://Scenes/": "blue",
 "res://Scripts/": "red"
 }
@@ -38,6 +40,31 @@ folder_colors={
 [gui]
 
 common/auto_focus_strategy=1
+
+[input]
+
+click={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"button_mask": 1,
+"position": Vector2(489, 24),
+"global_position": Vector2(498, 72),
+"factor": 1.0,
+"button_index": 1,
+"canceled": false,
+"pressed": true,
+"double_click": false,
+"script": null
+)]
+}
 
 [input_devices]
 

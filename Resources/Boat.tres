@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HerbData" format=3 uid="uid://do6nh367ah3ih"]
+
+[ext_resource type="Script" uid="uid://blo52e1dhdtvo" path="res://Scripts/herb_resources.gd" id="1_bfcc4"]
+[ext_resource type="Texture2D" uid="uid://buh7gol2ebny2" path="res://Assets/acacia_boat.png" id="1_jga5n"]
+
+[resource]
+script = ExtResource("1_bfcc4")
+item_name = "Acacia Boat"
+item_texture = ExtResource("1_jga5n")
+item_desc = "Boat"
+metadata/_custom_type_script = "uid://blo52e1dhdtvo"

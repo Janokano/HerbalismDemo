@@ -3,42 +3,26 @@
 [ext_resource type="Script" uid="uid://l50dsghcvnhm" path="res://Scripts/slot.gd" id="1_12ej0"]
 [ext_resource type="Texture2D" uid="uid://biiwbirmf1s70" path="res://Assets/slot.png" id="2_67ou1"]
 
-[node name="Slot" type="Control" unique_id=1055176334 node_paths=PackedStringArray("itemTextureRect")]
+[node name="Slot" type="Control" unique_id=1055176334 node_paths=PackedStringArray("item_rect")]
 layout_mode = 3
-offset_left = -72.0
-offset_top = -72.0
-offset_right = 72.0
-offset_bottom = 72.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 64.0
 script = ExtResource("1_12ej0")
-itemTextureRect = NodePath("ItemTexture")
+slotTexture = ExtResource("2_67ou1")
+item_rect = NodePath("ItemTexture")
 
-[node name="SlotTexture" type="TextureRect" parent="." unique_id=811384476]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -72.0
-offset_top = -72.0
-offset_right = 72.0
-offset_bottom = 72.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="SlotTexture" type="TextureRect" parent="." unique_id=2075226669]
+layout_mode = 0
+offset_right = 18.0
+offset_bottom = 18.0
+scale = Vector2(4, 4)
 texture = ExtResource("2_67ou1")
 
-[node name="ItemTexture" type="TextureRect" parent="." unique_id=1913302159]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -72.0
-offset_top = -72.0
-offset_right = 72.0
-offset_bottom = 72.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ItemTexture" type="TextureRect" parent="." unique_id=435610424]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 132.0
+offset_bottom = 132.0
+scale = Vector2(0.5, 0.5)
