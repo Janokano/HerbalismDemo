@@ -1,45 +1,38 @@
 class_name Slot
-extends Control
+extends Button
 
 var amount: int
 var max_stack: int = 64
-var index: int
+var item: ItemData:
+	set(new_item):
+		item = new_item
+		if item == null:
+			max_stack = 0
+			itemTexture.texture = null
+		else:
+			max_stack = new_item.max_stack
+			itemTexture.texture = new_item.texture
+var clicking: bool = false
+@export var index: int
 @export var slotTexture: Texture2D
-@export var texture: Texture2D
-@export var item_rect: TextureRect
+@export var itemTexture: TextureRect
 
 func _ready() -> void:
-	set_texture(texture)
+	button_down.connect(_on_button_down)
 
-
-func set_texture(new_texture):
-	if item_rect.texture == new_texture and new_texture != null:
-		print("WARNING: set item texture to the same texture")
-	texture = new_texture
-	item_rect.texture = texture
-
-func update_data(new_texture, new_amount, new_stack):
-	set_texture(new_texture)
+func update_data(new_item, new_amount):
+	item = new_item
 	amount = new_amount
-	max_stack = new_stack
 
 
-func _get_drag_data(_at_position: Vector2) -> Variant:
-	if texture != null:
-		var preview := TextureRect.new()
-		preview.texture = texture
-		preview.scale = Vector2(0.5,0.5)
-		set_drag_preview(preview)
-		return self
-	else:
-		return
-
-func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
-	var can_drop: bool = false
-	if data is Slot:
-		if (data.texture == texture) or (texture == null):
-			can_drop = true
-	return can_drop
-
-func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	global.inventory.swap_inv_items(index, data.index)
+func _on_button_down() -> void:
+	if not global.dragged_item:
+		if not item:
+			return
+		global.dragged_item = item
+		global.slot_manager.start_drag(item)
+		item = null
+	elif global.dragged_item:
+		item = global.dragged_item
+		global.dragged_item = null
+		global.slot_manager.end_drag()

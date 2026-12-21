@@ -1,0 +1,10 @@
+Item ids: 000
+First digit:
+	0 -> Other
+	1 -> Herb
+	2 -> Catalyst
+	3 -> Product
+Two other digits: The id part
+
+Herb effect:
+	["name", effect, duration(sec)]

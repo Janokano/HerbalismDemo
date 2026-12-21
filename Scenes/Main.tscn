@@ -1,16 +1,20 @@
 [gd_scene format=3 uid="uid://c7m2eceap8so0"]
 
 [ext_resource type="Texture2D" uid="uid://f0oom4tjbtr1" path="res://Assets/Inv_back.png" id="1_kln2b"]
-[ext_resource type="Script" uid="uid://bc0fhdbomvv3" path="res://Scripts/inventory.gd" id="1_r150o"]
+[ext_resource type="Script" uid="uid://cdhosl7iuu4xd" path="res://Scripts/slot_manager.gd" id="1_r150o"]
 [ext_resource type="PackedScene" uid="uid://b5d3w0bjk3ni3" path="res://Scenes/slot.tscn" id="2_idj7w"]
-[ext_resource type="Script" uid="uid://d0dr74yqwof2n" path="res://Scripts/inventory_ui.gd" id="2_rgh2o"]
+[ext_resource type="Script" uid="uid://lg52qvalnq0t" path="res://Scenes/workstation.gd" id="4_rgh2o"]
 [ext_resource type="Resource" uid="uid://do6nh367ah3ih" path="res://Resources/Boat.tres" id="6_v1gob"]
 
-[node name="Control" type="Control" unique_id=74236040]
+[node name="Slot manager" type="Control" unique_id=74236040 node_paths=PackedStringArray("inventory", "workstation")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1153.0
 offset_bottom = 646.0
+script = ExtResource("1_r150o")
+inventory = NodePath("Inventory")
+workstation = NodePath("Workstation")
+boat = ExtResource("6_v1gob")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=197706087]
 layout_mode = 1
@@ -33,7 +37,28 @@ patch_margin_top = 3
 patch_margin_right = 3
 patch_margin_bottom = 3
 
-[node name="InventoryUI" type="GridContainer" parent="." unique_id=1022103878 node_paths=PackedStringArray("inventory_node")]
+[node name="NinePatchRect2" type="NinePatchRect" parent="." unique_id=1085367292]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.497
+anchor_top = 0.99100006
+anchor_right = 0.497
+anchor_bottom = 0.99100006
+offset_left = -341.04102
+offset_top = -616.18604
+offset_right = -169.04102
+offset_bottom = -528.18604
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(4, 4)
+texture = ExtResource("1_kln2b")
+region_rect = Rect2(0, 0, 24, 24)
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Inventory" type="GridContainer" parent="." unique_id=1022103878]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -46,93 +71,135 @@ offset_right = 324.0
 offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/h_separation = 72
-theme_override_constants/v_separation = 72
+theme_override_constants/h_separation = 64
+theme_override_constants/v_separation = 64
 columns = 9
-script = ExtResource("2_rgh2o")
-inventory_node = NodePath("../Inventory")
 
-[node name="Slot" parent="InventoryUI" unique_id=1055176334 instance=ExtResource("2_idj7w")]
+[node name="Slot" parent="Inventory" unique_id=1055176334 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot2" parent="InventoryUI" unique_id=2066745929 instance=ExtResource("2_idj7w")]
+[node name="Slot2" parent="Inventory" unique_id=2066745929 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot3" parent="InventoryUI" unique_id=2089824061 instance=ExtResource("2_idj7w")]
+[node name="Slot3" parent="Inventory" unique_id=2089824061 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot4" parent="InventoryUI" unique_id=1458504675 instance=ExtResource("2_idj7w")]
+[node name="Slot4" parent="Inventory" unique_id=1458504675 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot5" parent="InventoryUI" unique_id=1757480459 instance=ExtResource("2_idj7w")]
+[node name="Slot5" parent="Inventory" unique_id=1757480459 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot6" parent="InventoryUI" unique_id=1249401687 instance=ExtResource("2_idj7w")]
+[node name="Slot6" parent="Inventory" unique_id=1249401687 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot7" parent="InventoryUI" unique_id=1323197198 instance=ExtResource("2_idj7w")]
+[node name="Slot7" parent="Inventory" unique_id=1323197198 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot8" parent="InventoryUI" unique_id=1326758893 instance=ExtResource("2_idj7w")]
+[node name="Slot8" parent="Inventory" unique_id=1326758893 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot9" parent="InventoryUI" unique_id=512277320 instance=ExtResource("2_idj7w")]
+[node name="Slot9" parent="Inventory" unique_id=512277320 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot10" parent="InventoryUI" unique_id=1491914553 instance=ExtResource("2_idj7w")]
+[node name="Slot10" parent="Inventory" unique_id=1491914553 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot11" parent="InventoryUI" unique_id=528457706 instance=ExtResource("2_idj7w")]
+[node name="Slot11" parent="Inventory" unique_id=528457706 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot12" parent="InventoryUI" unique_id=2088230099 instance=ExtResource("2_idj7w")]
+[node name="Slot12" parent="Inventory" unique_id=2088230099 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot13" parent="InventoryUI" unique_id=1579385789 instance=ExtResource("2_idj7w")]
+[node name="Slot13" parent="Inventory" unique_id=1579385789 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot14" parent="InventoryUI" unique_id=452242893 instance=ExtResource("2_idj7w")]
+[node name="Slot14" parent="Inventory" unique_id=452242893 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot15" parent="InventoryUI" unique_id=70137520 instance=ExtResource("2_idj7w")]
+[node name="Slot15" parent="Inventory" unique_id=70137520 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot16" parent="InventoryUI" unique_id=1076588404 instance=ExtResource("2_idj7w")]
+[node name="Slot16" parent="Inventory" unique_id=1076588404 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot17" parent="InventoryUI" unique_id=404294743 instance=ExtResource("2_idj7w")]
+[node name="Slot17" parent="Inventory" unique_id=404294743 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot18" parent="InventoryUI" unique_id=689877994 instance=ExtResource("2_idj7w")]
+[node name="Slot18" parent="Inventory" unique_id=689877994 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot19" parent="InventoryUI" unique_id=1917023252 instance=ExtResource("2_idj7w")]
+[node name="Slot19" parent="Inventory" unique_id=1917023252 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot20" parent="InventoryUI" unique_id=1086732172 instance=ExtResource("2_idj7w")]
+[node name="Slot20" parent="Inventory" unique_id=1086732172 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot21" parent="InventoryUI" unique_id=1715886085 instance=ExtResource("2_idj7w")]
+[node name="Slot21" parent="Inventory" unique_id=1715886085 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot22" parent="InventoryUI" unique_id=1627311395 instance=ExtResource("2_idj7w")]
+[node name="Slot22" parent="Inventory" unique_id=1627311395 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot23" parent="InventoryUI" unique_id=564223874 instance=ExtResource("2_idj7w")]
+[node name="Slot23" parent="Inventory" unique_id=564223874 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot24" parent="InventoryUI" unique_id=772253505 instance=ExtResource("2_idj7w")]
+[node name="Slot24" parent="Inventory" unique_id=772253505 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot25" parent="InventoryUI" unique_id=166515441 instance=ExtResource("2_idj7w")]
+[node name="Slot25" parent="Inventory" unique_id=166515441 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot26" parent="InventoryUI" unique_id=2079825783 instance=ExtResource("2_idj7w")]
+[node name="Slot26" parent="Inventory" unique_id=2079825783 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Slot27" parent="InventoryUI" unique_id=205533997 instance=ExtResource("2_idj7w")]
+[node name="Slot27" parent="Inventory" unique_id=205533997 instance=ExtResource("2_idj7w")]
 layout_mode = 2
 
-[node name="Inventory" type="Node" parent="." unique_id=1828725260]
-script = ExtResource("1_r150o")
-boat_data = ExtResource("6_v1gob")
+[node name="Workstation" type="Control" parent="." unique_id=1798841342]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_rgh2o")
+
+[node name="FlowerSlot" parent="Workstation" unique_id=1173580083 instance=ExtResource("2_idj7w")]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 64.0
+offset_right = 344.0
+offset_bottom = 136.0
+
+[node name="HerbSlot1" parent="Workstation" unique_id=1928942734 instance=ExtResource("2_idj7w")]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 64.0
+offset_right = 432.0
+offset_bottom = 136.0
+
+[node name="HerbSlot2" parent="Workstation" unique_id=1284400852 instance=ExtResource("2_idj7w")]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 64.0
+offset_right = 504.0
+offset_bottom = 136.0
+
+[node name="MushSlot" parent="Workstation" unique_id=79116751 instance=ExtResource("2_idj7w")]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 64.0
+offset_right = 648.0
+offset_bottom = 136.0
+
+[node name="ProductSlot" parent="Workstation" unique_id=1440044889 instance=ExtResource("2_idj7w")]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 160.0
+offset_right = 840.0
+offset_bottom = 232.0
+
+[node name="CatalystSlot" parent="Workstation" unique_id=1653022359 instance=ExtResource("2_idj7w")]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 256.0
+offset_right = 648.0
+offset_bottom = 328.0

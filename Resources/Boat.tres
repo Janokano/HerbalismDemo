@@ -5,7 +5,9 @@
 
 [resource]
 script = ExtResource("1_bfcc4")
-item_name = "Acacia Boat"
-item_texture = ExtResource("1_jga5n")
-item_desc = "Boat"
+effects = Array[Array]([["Stamina", 2.0, 0]])
+name = "Boat"
+texture = ExtResource("1_jga5n")
+desc = "Boat"
+max_stack = 2
 metadata/_custom_type_script = "uid://blo52e1dhdtvo"

@@ -3,14 +3,12 @@
 [ext_resource type="Script" uid="uid://l50dsghcvnhm" path="res://Scripts/slot.gd" id="1_12ej0"]
 [ext_resource type="Texture2D" uid="uid://biiwbirmf1s70" path="res://Assets/slot.png" id="2_67ou1"]
 
-[node name="Slot" type="Control" unique_id=1055176334 node_paths=PackedStringArray("item_rect")]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 64.0
-offset_bottom = 64.0
+[node name="Slot" type="Button" unique_id=1661933293 node_paths=PackedStringArray("itemTexture")]
+offset_right = 72.0
+offset_bottom = 72.0
 script = ExtResource("1_12ej0")
 slotTexture = ExtResource("2_67ou1")
-item_rect = NodePath("ItemTexture")
+itemTexture = NodePath("ItemTexture")
 
 [node name="SlotTexture" type="TextureRect" parent="." unique_id=2075226669]
 layout_mode = 0
